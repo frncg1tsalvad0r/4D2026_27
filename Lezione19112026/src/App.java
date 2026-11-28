@@ -5,11 +5,14 @@ public class App {
         u.comunica();
 
         Rettile r = new Rettile();
+        r.
         r.striscia();
         r.comunica();
 
         Animale r1 = new Rettile();
         r1.comunica();
+
+        
     }
 
 
