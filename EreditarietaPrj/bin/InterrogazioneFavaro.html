@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galleria</title>
+</head>
+
+<script>
+
+    let arr = ["Padova", "Venezia", "Bari", "Fiesole", "Telve", "Cagliari"];
+    let secondo = [];
+    let cont = 0;
+    let testo = "";
+
+    function mostra(){
+
+        if(cont == -1){
+
+            cont = arr.length;
+
+        }else{
+
+            if(cont == arr.length + 1){
+
+                cont = 0;
+
+            }
+
+        }
+
+    document.getElementById("tappa").innerText = cont + 1;
+    let temp = document.getElementById("citta");
+    temp.innerText = arr[cont];
+
+    }
+
+    function Prenota(){
+
+        let temp = document.getElementById("citta");
+        let listone = document.getElementById("lista")
+
+        for(let i = 0; i < secondo.length; i++){
+
+            if(temp == secondo[i]){
+
+                window.alert("Errore, città già inserita nelle prenotazioni!")
+                return;
+
+            }
+        
+        }
+
+        secondo.push(temp);
+        testo = testo + "; " + temp;
+        listone.innerText = testo;
+
+    }
+
+    function Ultima(){
+
+    cont = arr.length;
+    mostra();
+
+    }
+
+    function Avanti(){
+
+    cont++;
+    mostra();
+
+    }
+
+    function Indietro(){
+
+    cont--;
+    mostra();
+
+    }
+
+</script>
+
+<body>
+    
+    Città: <p id = "citta"></p><br>
+    Tappa <p id = "tappa"></p>di 6<br><br>
+
+    <button onclick = "Indietro">Indietro</button>
+    <button onclick = "Avanti">Avanti</button><br>
+    <button onclick = "Ultima">Ultima tappa</button>
+    <button onclick = "Prenota">Prenota</button><br><br>
+
+    <p id = "lista"></p>
+
+</body>
+</html>
